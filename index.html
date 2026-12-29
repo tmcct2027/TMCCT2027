@@ -17,6 +17,7 @@
       --line: #e7e1d4;
       --accent: #d9822b;   /* marigold */
       --accent-2: #2f4a8a; /* indigo */
+      --accent-3: #2e7d5b; /* green */
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -92,7 +93,7 @@
     .facts li span:last-child { font-weight: 600; text-align: right; }
     .facts a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
-    .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .teams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
     .team {
       background: var(--card);
       border: 1px solid var(--line);
@@ -110,6 +111,7 @@
     }
     .india .avatar { background: var(--accent); }
     .france .avatar { background: var(--accent-2); }
+    .other .avatar { background: var(--accent-3); }
     .name { font-weight: 600; }
     .inst { color: var(--muted); font-size: 15px; }
     .tag {
@@ -134,6 +136,10 @@
     footer .inner { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
     footer a { color: #fff; }
     footer p { margin: 6px 0; }
+
+    @media (max-width: 960px) {
+      .teams { grid-template-columns: 1fr 1fr; }
+    }
 
     @media (max-width: 760px) {
       body { font-size: 16px; }
@@ -182,7 +188,7 @@
           <li><span>Dates</span><span>January 18–22, 2027</span></li>
                     <li><span>Venue</span><span><a href="https://www.cmi.ac.in/">Chennai Mathematical Institute</a></span></li>
           <li><span>Organizers</span><span>Laurent Bienvenu &amp; Satyadev Nandakumar</span></li>
-          <li><span>Participants</span><span>9 researchers · 🇮🇳 &amp; 🇫🇷</span></li>
+          <li><span>Participants</span><span>7 researchers · 🇮🇳, 🇫🇷 &amp; 🇮🇹</span></li>
         </ul>
       </div>
     </section>
@@ -193,7 +199,7 @@
 
     <section id="participants">
       <h2 class="section-title">Participants</h2>
-      <p class="section-sub">The workshop gathers researchers from both countries.</p>
+      <p class="section-sub">The workshop gathers researchers from India, France and beyond.</p>
 
       <div class="teams">
         <div class="team india">
@@ -202,12 +208,9 @@
             Indian side
           </h3>
           <ul class="people">
-            <li><span class="avatar">PK</span><div><div class="name">Prajval Koul</div><div class="inst">IIT Kanpur</div></div></li>
             <li><span class="avatar">SN</span><div><div class="name">Satyadev Nandakumar <span class="tag">Organizer</span></div><div class="inst">IIT Kanpur</div></div></li>
-            <li><span class="avatar">SP</span><div><div class="name">Subin Pulari</div><div class="inst">HSE University, Moscow</div></div></li>
             <li><span class="avatar">AS</span><div><div class="name">Akhil S</div><div class="inst">IIT Kanpur</div></div></li>
             <li><span class="avatar">SS</span><div><div class="name">Suronjona Sarma</div><div class="inst">IIT Kanpur</div></div></li>
-            <li><span class="avatar">CT</span><div><div class="name">Chandra Shekhar Tiwari</div><div class="inst">IIT Kanpur</div></div></li>
             <li><span class="avatar">PV</span><div><div class="name">Prateek Vishnoi</div><div class="inst">IIT Mandi</div></div></li>
           </ul>
         </div>
@@ -220,6 +223,16 @@
           <ul class="people">
             <li><span class="avatar">LB</span><div><div class="name">Laurent Bienvenu <span class="tag">Organizer</span></div><div class="inst">LaBRI, Bordeaux</div></div></li>
             <li><span class="avatar">RP</span><div><div class="name">Rémi Pallen</div><div class="inst">LORIA, Nancy</div></div></li>
+          </ul>
+        </div>
+
+        <div class="team other">
+          <h3>
+            <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#2e7d5b"/><g fill="none" stroke="#fff" stroke-width="1.1"><circle cx="15" cy="10" r="6.5"/><ellipse cx="15" cy="10" rx="2.8" ry="6.5"/><path d="M8.5 10h13"/></g></svg>
+            Other countries
+          </h3>
+          <ul class="people">
+            <li><span class="avatar">LS</span><div><div class="name">Luca San Mauro</div><div class="inst">Italy</div></div></li>
           </ul>
         </div>
       </div>
